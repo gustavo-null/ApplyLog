@@ -1,0 +1,6 @@
+@ApplyLog.API_HostAddress = http://localhost:5038
+
+GET {{ApplyLog.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
