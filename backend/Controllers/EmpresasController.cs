@@ -23,6 +23,19 @@ public class EmpresasController: ControllerBase
         return Ok(empresas);
     }
 
+    [HttpGet("{id:int}")]
+
+    public async Task <IActionResult> BuscarPorId(int id)
+    {
+        var empresa = await _contexto.Empresas.FindAsync(id);
+        if(empresa == null)
+        {
+            return NotFound("Empresa não encontrada.");
+        }
+
+        return Ok(empresa);
+    }
+
     [HttpPost]
     public async Task <IActionResult> Criar(CriarEmpresaDto dados)
     {
