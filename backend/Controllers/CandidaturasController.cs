@@ -94,4 +94,36 @@ public class CandidaturasController: ControllerBase
 
         return Ok(candidatura);
     }
+    
+    [HttpPut("{id:int}")]
+
+    public async Task <IActionResult> Atualizar(int id, AtualizarCandidaturaDto dados)
+    {
+        var candidatura = await _contexto.Candidaturas.FindAsync(id);
+        if(candidatura == null)
+        {
+            return NotFound("Candidatura não encontrada.");
+        }
+
+        var empresaExiste = await _contexto.Empresas
+        .AnyAsync(e => e.Id == dados.EmpresaId);
+
+        if (!empresaExiste)
+        {
+            return StatusCode(400, "Empresa não encontrada.");
+        }
+
+        candidatura.EmpresaId = dados.EmpresaId;
+        candidatura.Cargo = dados.Cargo;
+        candidatura.Modalidade = dados.Modalidade;
+        candidatura.Status = dados.Status;
+        candidatura.Remuneracao = dados.Remuneracao;
+        candidatura.DataCandidatura = dados.DataCandidatura!.Value;
+        candidatura.LinkVaga = dados.LinkVaga;
+        candidatura.Observacoes = dados.Observacoes;
+
+        await _contexto.SaveChangesAsync();
+        return Ok(candidatura);
+        
+    }
 }
