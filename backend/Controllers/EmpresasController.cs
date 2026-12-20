@@ -49,4 +49,21 @@ public class EmpresasController: ControllerBase
         return StatusCode(201, empresa);
     }
 
+    [HttpPut("{id:int}")]
+
+    public async Task <IActionResult> Atualizar(int id, AtualizarEmpresaDto dados)
+    {
+        var empresa = await _contexto.Empresas.FindAsync(id);
+        if(empresa == null)
+        {
+            return NotFound("Empresa não encontrada.");
+        }
+
+        empresa.Nome = dados.Nome;
+        empresa.Site = dados.Site;
+        await _contexto.SaveChangesAsync();
+        return Ok(empresa);
+
+    }
+
 }
