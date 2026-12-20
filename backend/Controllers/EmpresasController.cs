@@ -66,4 +66,27 @@ public class EmpresasController: ControllerBase
 
     }
 
+    [HttpDelete("{id:int}")]
+
+    public async Task <IActionResult> Excluir(int id)
+    {
+        var empresa = await _contexto.Empresas.FindAsync(id);
+        if(empresa == null)
+        {
+            return NotFound("Empresa não encontrada.");
+        }
+        
+        var possuiCandidaturas = await _contexto.Candidaturas
+        .AnyAsync(c => c.EmpresaId == id);
+
+        if(possuiCandidaturas)
+        {
+            return Conflict("Não é possível excluir uma empresa que possui candidaturas vinculadas.");
+        }
+
+        _contexto.Empresas.Remove(empresa);
+        await _contexto.SaveChangesAsync();
+        return NoContent();
+    }
+
 }
