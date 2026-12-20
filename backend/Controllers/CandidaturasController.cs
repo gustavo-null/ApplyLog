@@ -1,0 +1,70 @@
+using Microsoft.AspNetCore.Mvc;
+namespace ApplyLog.API.Controllers;
+using ApplyLog.API.Dados;
+using Microsoft.EntityFrameworkCore;
+using ApplyLog.API.DTOs;
+using ApplyLog.API.Modelos;
+
+[ApiController]
+[Route("api/candidaturas")]
+public class CandidaturasController: ControllerBase
+{
+    private readonly ApplyLogContexto _contexto;
+
+    public CandidaturasController(ApplyLogContexto contexto)
+    {
+        _contexto = contexto;
+    }
+
+    [HttpGet]
+    public async Task <IActionResult> Listar()
+    {
+        var candidaturas = await _contexto.Candidaturas
+        .OrderByDescending(c => c.DataCandidatura)
+        .Select(c => new
+        {
+            c.Id,
+            c.EmpresaId,
+            NomeEmpresa = c.Empresa!.Nome,
+            c.Cargo,
+            c.Modalidade,
+            c.Status,
+            c.Remuneracao,
+            c.DataCandidatura,
+            c.LinkVaga,
+            c.Observacoes
+
+        }).ToListAsync();
+        
+        return Ok(candidaturas);
+    }
+
+    [HttpPost]
+    public async Task <IActionResult> Criar(CriarCandidaturaDto dados)
+    {
+        var empresaExiste = await _contexto.Empresas
+        .AnyAsync(e => e.Id == dados.EmpresaId);
+
+        if (!empresaExiste)
+        {
+            return BadRequest("A empresa informada não existe.");
+        }
+            
+        var candidatura = new Candidatura();
+
+        candidatura.EmpresaId = dados.EmpresaId;
+        candidatura.Cargo = dados.Cargo;
+        candidatura.Modalidade = dados.Modalidade;
+        candidatura.Status = dados.Status;
+        candidatura.Remuneracao = dados.Remuneracao;
+        candidatura.DataCandidatura = dados.DataCandidatura!.Value;
+        candidatura.LinkVaga = dados.LinkVaga;
+        candidatura.Observacoes = dados.Observacoes;
+        
+        _contexto.Candidaturas.Add(candidatura);
+        await _contexto.SaveChangesAsync();
+        return StatusCode(201, candidatura);
+
+
+    }
+}
