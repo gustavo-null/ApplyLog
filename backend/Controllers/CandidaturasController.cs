@@ -65,6 +65,33 @@ public class CandidaturasController: ControllerBase
         await _contexto.SaveChangesAsync();
         return StatusCode(201, candidatura);
 
+    }
 
+    [HttpGet("{id:int}")]
+
+    public async Task <IActionResult> BuscarPorId(int id)
+    {
+        var candidatura = await _contexto.Candidaturas
+        .Where(c => c.Id == id)
+        .Select(c => new
+        {
+            c.Id,
+            c.EmpresaId,
+            NomeEmpresa = c.Empresa!.Nome,
+            c.Cargo,
+            c.Modalidade,
+            c.Status,
+            c.Remuneracao,
+            c.DataCandidatura,
+            c.LinkVaga,
+            c.Observacoes
+        }).FirstOrDefaultAsync();
+
+        if(candidatura == null)
+        {
+            return NotFound("Candidatura não encontrada.");
+        }
+
+        return Ok(candidatura);
     }
 }
