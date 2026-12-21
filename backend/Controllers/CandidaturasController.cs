@@ -126,4 +126,19 @@ public class CandidaturasController: ControllerBase
         return Ok(candidatura);
         
     }
+
+    [HttpDelete("{id:int}")]
+
+    public async Task <IActionResult> Excluir(int id)
+    {
+        var candidatura = await _contexto.Candidaturas.FindAsync(id);
+        if(candidatura == null)
+        {
+            return NotFound("Candidatura não encontrada.");
+        }
+
+        _contexto.Candidaturas.Remove(candidatura);
+        await _contexto.SaveChangesAsync();
+        return NoContent();
+    }
 }
