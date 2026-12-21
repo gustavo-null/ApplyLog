@@ -17,9 +17,35 @@ public class CandidaturasController: ControllerBase
     }
 
     [HttpGet]
-    public async Task <IActionResult> Listar()
+    public async Task <IActionResult> Listar([FromQuery] string? status
+    , [FromQuery]string? modalidade
+    , [FromQuery] string? cargo
+    , [FromQuery] string? empresa)
+
     {
-        var candidaturas = await _contexto.Candidaturas
+        var consulta = _contexto.Candidaturas.AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(status))
+        {
+            consulta = consulta.Where(c => c.Status == status);
+        }
+
+        if (!string.IsNullOrWhiteSpace(modalidade))
+        {
+            consulta = consulta.Where(c => c.Modalidade == modalidade);
+        }
+
+        if (!string.IsNullOrWhiteSpace(cargo))
+        {
+           consulta = consulta.Where(c => c.Cargo.Contains(cargo));
+        }
+
+        if (!string.IsNullOrWhiteSpace(empresa))
+        {
+            consulta = consulta.Where(c => c.Empresa!.Nome.Contains(empresa));
+        }
+
+        var candidaturas = await consulta
         .OrderByDescending(c => c.DataCandidatura)
         .Select(c => new
         {
