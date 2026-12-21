@@ -45,22 +45,9 @@ public class CandidaturasController: ControllerBase
             consulta = consulta.Where(c => c.Empresa!.Nome.Contains(empresa));
         }
 
-        var candidaturas = await consulta
+        var candidaturas = await ProjetarCandidaturas(consulta)
         .OrderByDescending(c => c.DataCandidatura)
-        .Select(c => new
-        {
-            c.Id,
-            c.EmpresaId,
-            NomeEmpresa = c.Empresa!.Nome,
-            c.Cargo,
-            c.Modalidade,
-            c.Status,
-            c.Remuneracao,
-            c.DataCandidatura,
-            c.LinkVaga,
-            c.Observacoes
-
-        }).ToListAsync();
+        .ToArrayAsync();
         
         return Ok(candidaturas);
     }
@@ -97,21 +84,10 @@ public class CandidaturasController: ControllerBase
 
     public async Task <IActionResult> BuscarPorId(int id)
     {
-        var candidatura = await _contexto.Candidaturas
-        .Where(c => c.Id == id)
-        .Select(c => new
-        {
-            c.Id,
-            c.EmpresaId,
-            NomeEmpresa = c.Empresa!.Nome,
-            c.Cargo,
-            c.Modalidade,
-            c.Status,
-            c.Remuneracao,
-            c.DataCandidatura,
-            c.LinkVaga,
-            c.Observacoes
-        }).FirstOrDefaultAsync();
+        var consulta = _contexto.Candidaturas.Where(c => c.Id == id);
+
+        var candidatura = await ProjetarCandidaturas(consulta)
+        .FirstOrDefaultAsync();
 
         if(candidatura == null)
         {
@@ -167,4 +143,23 @@ public class CandidaturasController: ControllerBase
         await _contexto.SaveChangesAsync();
         return NoContent();
     }
+
+    private IQueryable<CandidaturaRespostaDto> ProjetarCandidaturas(IQueryable<Candidatura> consulta)
+    {
+        return consulta.Select(c => new CandidaturaRespostaDto
+        {
+            Id = c.Id,
+            EmpresaId = c.EmpresaId,
+            NomeEmpresa = c.Empresa!.Nome,
+            Cargo = c.Cargo,
+            Modalidade = c.Modalidade,
+            Status = c.Status,
+            Remuneracao = c.Remuneracao,
+            DataCandidatura = c.DataCandidatura,
+            LinkVaga = c.LinkVaga,
+            Observacoes = c.Observacoes
+
+        });
+    }
+    
 }
