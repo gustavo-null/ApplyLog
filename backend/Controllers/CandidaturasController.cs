@@ -55,8 +55,7 @@ public class CandidaturasController: ControllerBase
     [HttpPost]
     public async Task <IActionResult> Criar(CriarCandidaturaDto dados)
     {
-        var empresaExiste = await _contexto.Empresas
-        .AnyAsync(e => e.Id == dados.EmpresaId);
+        var empresaExiste = await EmpresaExiste(dados.EmpresaId);
 
         if (!empresaExiste)
         {
@@ -65,15 +64,8 @@ public class CandidaturasController: ControllerBase
             
         var candidatura = new Candidatura();
 
-        candidatura.EmpresaId = dados.EmpresaId;
-        candidatura.Cargo = dados.Cargo;
-        candidatura.Modalidade = dados.Modalidade;
-        candidatura.Status = dados.Status;
-        candidatura.Remuneracao = dados.Remuneracao;
-        candidatura.DataCandidatura = dados.DataCandidatura!.Value;
-        candidatura.LinkVaga = dados.LinkVaga;
-        candidatura.Observacoes = dados.Observacoes;
-        
+        PreencherCandidatura(candidatura, dados);
+
         _contexto.Candidaturas.Add(candidatura);
         await _contexto.SaveChangesAsync();
         return StatusCode(201, candidatura);
@@ -107,23 +99,15 @@ public class CandidaturasController: ControllerBase
             return NotFound("Candidatura não encontrada.");
         }
 
-        var empresaExiste = await _contexto.Empresas
-        .AnyAsync(e => e.Id == dados.EmpresaId);
+        var empresaExiste = await EmpresaExiste(dados.EmpresaId);
 
         if (!empresaExiste)
         {
-            return StatusCode(400, "Empresa não encontrada.");
+            return BadRequest("Empresa não encontrada.");
         }
 
-        candidatura.EmpresaId = dados.EmpresaId;
-        candidatura.Cargo = dados.Cargo;
-        candidatura.Modalidade = dados.Modalidade;
-        candidatura.Status = dados.Status;
-        candidatura.Remuneracao = dados.Remuneracao;
-        candidatura.DataCandidatura = dados.DataCandidatura!.Value;
-        candidatura.LinkVaga = dados.LinkVaga;
-        candidatura.Observacoes = dados.Observacoes;
-
+        PreencherCandidatura(candidatura, dados);
+        
         await _contexto.SaveChangesAsync();
         return Ok(candidatura);
         
@@ -160,6 +144,25 @@ public class CandidaturasController: ControllerBase
             Observacoes = c.Observacoes
 
         });
+    }
+
+    private void PreencherCandidatura (Candidatura candidatura, CandidaturaBaseDto dados)
+    {
+        candidatura.EmpresaId = dados.EmpresaId;
+        candidatura.Cargo = dados.Cargo;
+        candidatura.Modalidade = dados.Modalidade;
+        candidatura.Status = dados.Status;
+        candidatura.Remuneracao = dados.Remuneracao;
+        candidatura.DataCandidatura = dados.DataCandidatura!.Value;
+        candidatura.LinkVaga = dados.LinkVaga;
+        candidatura.Observacoes = dados.Observacoes;
+    }
+
+    private async Task <bool> EmpresaExiste(int id)
+    {
+        var empresaExiste = await _contexto.Empresas
+        .AnyAsync(e => e.Id == id);
+        return empresaExiste;
     }
     
 }
