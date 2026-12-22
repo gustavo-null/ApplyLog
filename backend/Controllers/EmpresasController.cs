@@ -41,8 +41,7 @@ public class EmpresasController: ControllerBase
     {
         var empresa = new Empresa();
 
-        empresa.Nome = dados.Nome;
-        empresa.Site = dados.Site;
+        PreencherEmpresa(empresa, dados);
 
         _contexto.Empresas.Add(empresa);
         await _contexto.SaveChangesAsync();
@@ -59,8 +58,8 @@ public class EmpresasController: ControllerBase
             return NotFound("Empresa não encontrada.");
         }
 
-        empresa.Nome = dados.Nome;
-        empresa.Site = dados.Site;
+        PreencherEmpresa(empresa, dados);
+
         await _contexto.SaveChangesAsync();
         return Ok(empresa);
 
@@ -87,6 +86,12 @@ public class EmpresasController: ControllerBase
         _contexto.Empresas.Remove(empresa);
         await _contexto.SaveChangesAsync();
         return NoContent();
+    }
+
+    private void PreencherEmpresa(Empresa empresa, EmpresaBaseDto dados)
+    {
+        empresa.Nome = dados.Nome;
+        empresa.Site = dados.Site;
     }
 
 }
