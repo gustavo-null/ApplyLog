@@ -1,25 +1,23 @@
 using Microsoft.AspNetCore.Mvc;
 namespace ApplyLog.API.Controllers;
-using ApplyLog.API.Dados;
-using Microsoft.EntityFrameworkCore;
 using ApplyLog.API.DTOs;
-using ApplyLog.API.Modelos;
+using ApplyLog.API.Servicos;
 
 [ApiController]
 [Route("api/empresas")]
 public class EmpresasController: ControllerBase
 {
-    private readonly ApplyLogContexto _contexto;
+    private readonly IEmpresaServico _servico;
 
-    public EmpresasController(ApplyLogContexto contexto)
+    public EmpresasController(IEmpresaServico servico)
     {
-        _contexto = contexto;
+        _servico = servico;
     }
 
     [HttpGet]
     public async Task <IActionResult> Listar()
     {
-        var empresas = await _contexto.Empresas.ToListAsync();
+        var empresas = await _servico.Listar();
         return Ok(empresas);
     }
 
@@ -27,7 +25,7 @@ public class EmpresasController: ControllerBase
 
     public async Task <IActionResult> BuscarPorId(int id)
     {
-        var empresa = await _contexto.Empresas.FindAsync(id);
+        var empresa = await _servico.BuscarPorId(id);
         if(empresa == null)
         {
             return NotFound("Empresa não encontrada.");
@@ -39,12 +37,7 @@ public class EmpresasController: ControllerBase
     [HttpPost]
     public async Task <IActionResult> Criar(CriarEmpresaDto dados)
     {
-        var empresa = new Empresa();
-
-        PreencherEmpresa(empresa, dados);
-
-        _contexto.Empresas.Add(empresa);
-        await _contexto.SaveChangesAsync();
+        var empresa = await _servico.Criar(dados);
         return StatusCode(201, empresa);
     }
 
@@ -52,15 +45,12 @@ public class EmpresasController: ControllerBase
 
     public async Task <IActionResult> Atualizar(int id, AtualizarEmpresaDto dados)
     {
-        var empresa = await _contexto.Empresas.FindAsync(id);
+        var empresa = await _servico.Atualizar(id, dados);
         if(empresa == null)
         {
             return NotFound("Empresa não encontrada.");
         }
 
-        PreencherEmpresa(empresa, dados);
-
-        await _contexto.SaveChangesAsync();
         return Ok(empresa);
 
     }
@@ -69,29 +59,18 @@ public class EmpresasController: ControllerBase
 
     public async Task <IActionResult> Excluir(int id)
     {
-        var empresa = await _contexto.Empresas.FindAsync(id);
-        if(empresa == null)
+        var resultado = await _servico.Excluir(id);
+        if (resultado == ResultadoExclusaoEmpresa.NaoEncontrada)
         {
             return NotFound("Empresa não encontrada.");
         }
-        
-        var possuiCandidaturas = await _contexto.Candidaturas
-        .AnyAsync(c => c.EmpresaId == id);
 
-        if(possuiCandidaturas)
+        if(resultado == ResultadoExclusaoEmpresa.PossuiCandidaturas)
         {
             return Conflict("Não é possível excluir uma empresa que possui candidaturas vinculadas.");
         }
 
-        _contexto.Empresas.Remove(empresa);
-        await _contexto.SaveChangesAsync();
         return NoContent();
-    }
-
-    private void PreencherEmpresa(Empresa empresa, EmpresaBaseDto dados)
-    {
-        empresa.Nome = dados.Nome;
-        empresa.Site = dados.Site;
     }
 
 }

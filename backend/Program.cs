@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ApplyLog.API.Dados;
+using ApplyLog.API.Servicos;
+
 var builder = WebApplication.CreateBuilder(args);
 var conexao = builder.Configuration.GetConnectionString("ConexaoPadrao")
     ?? throw new InvalidOperationException("Conexão não configurada ");
@@ -15,6 +17,7 @@ builder.Services.AddDbContext<ApplyLogContexto>(opcoes =>
     
     opcoes.UseMySQL(conexao);
 });
+builder.Services.AddScoped<IEmpresaServico, EmpresaServico>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
