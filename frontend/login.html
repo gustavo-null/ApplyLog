@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApplyLog | Login</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <main>
+        <section class="login-container">
+
+            <header>
+                <span class="logo">ApplyLog</span>
+                <h1>Bem-vindo de volta</h1>
+                <p>Entre na sua conta para continuar.</p>
+            </header>
+
+            <form>
+
+                <div class="campo-formulario">
+                    <label for="email">E-mail</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="seu@email.com"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="senha">Senha</label>
+
+                    <div class="campo-senha">
+
+                        <input type="password"
+                               id="senha"
+                               name="senha"
+                               placeholder="Digite sua senha"
+                               autocomplete="current-password"
+                               required>
+
+                        <span class="icone-senha" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="20"
+                                 height="20"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+
+                            </svg>
+                        </span>
+
+                    </div>
+                </div>
+
+                <a href="#" class="esqueci-senha">
+                    Esqueci minha senha
+                </a>
+
+                <button type="button" class="btn-entrar">
+                    Entrar
+                </button>
+
+            </form>
+
+            <footer>
+                <p>Não tem uma conta? <a href="#">Cadastre-se</a></p>
+            </footer>
+
+        </section>
+    </main>
+
+</body>
+
+</html>
