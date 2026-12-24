@@ -18,6 +18,7 @@ builder.Services.AddDbContext<ApplyLogContexto>(opcoes =>
     opcoes.UseMySQL(conexao);
 });
 builder.Services.AddScoped<IEmpresaServico, EmpresaServico>();
+builder.Services.AddScoped<ICandidaturaServico, CandidaturaServico>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

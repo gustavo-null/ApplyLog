@@ -1,20 +1,17 @@
-using Microsoft.AspNetCore.Mvc;
 namespace ApplyLog.API.Controllers;
-
-using ApplyLog.API.Dados;
-using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Mvc;
 using ApplyLog.API.DTOs;
-using ApplyLog.API.Modelos;
+using ApplyLog.API.Servicos;
 
 [ApiController]
 [Route("api/candidaturas")]
 public class CandidaturasController : ControllerBase
 {
-    private readonly ApplyLogContexto _contexto;
+    private readonly ICandidaturaServico _servico;
 
-    public CandidaturasController(ApplyLogContexto contexto)
+    public CandidaturasController(ICandidaturaServico servico)
     {
-        _contexto = contexto;
+        _servico = servico;
     }
 
     [HttpGet]
@@ -22,53 +19,20 @@ public class CandidaturasController : ControllerBase
     , [FromQuery] string? modalidade
     , [FromQuery] string? cargo
     , [FromQuery] string? empresa)
-
     {
-        var consulta = _contexto.Candidaturas.AsQueryable();
-
-        if (!string.IsNullOrWhiteSpace(status))
-        {
-            consulta = consulta.Where(c => c.Status == status);
-        }
-
-        if (!string.IsNullOrWhiteSpace(modalidade))
-        {
-            consulta = consulta.Where(c => c.Modalidade == modalidade);
-        }
-
-        if (!string.IsNullOrWhiteSpace(cargo))
-        {
-            consulta = consulta.Where(c => c.Cargo.Contains(cargo));
-        }
-
-        if (!string.IsNullOrWhiteSpace(empresa))
-        {
-            consulta = consulta.Where(c => c.Empresa!.Nome.Contains(empresa));
-        }
-
-        var candidaturas = await ProjetarCandidaturas(consulta)
-        .OrderByDescending(c => c.DataCandidatura)
-        .ToArrayAsync();
-
+        var candidaturas = await _servico.Listar(status, modalidade, cargo, empresa);
         return Ok(candidaturas);
     }
 
     [HttpPost]
     public async Task<IActionResult> Criar(CriarCandidaturaDto dados)
     {
-        var empresaExiste = await EmpresaExiste(dados.EmpresaId);
-
-        if (!empresaExiste)
+        var candidatura = await _servico.Criar(dados);
+        if (candidatura == null)
         {
             return BadRequest("A empresa informada não existe.");
         }
 
-        var candidatura = new Candidatura();
-
-        PreencherCandidatura(candidatura, dados);
-
-        _contexto.Candidaturas.Add(candidatura);
-        await _contexto.SaveChangesAsync();
         return StatusCode(201, candidatura);
 
     }
@@ -77,10 +41,7 @@ public class CandidaturasController : ControllerBase
 
     public async Task<IActionResult> BuscarPorId(int id)
     {
-        var consulta = _contexto.Candidaturas.Where(c => c.Id == id);
-
-        var candidatura = await ProjetarCandidaturas(consulta)
-        .FirstOrDefaultAsync();
+        var candidatura = await _servico.BuscarPorId(id);
 
         if (candidatura == null)
         {
@@ -94,23 +55,19 @@ public class CandidaturasController : ControllerBase
 
     public async Task<IActionResult> Atualizar(int id, AtualizarCandidaturaDto dados)
     {
-        var candidatura = await _contexto.Candidaturas.FindAsync(id);
-        if (candidatura == null)
+        var resultado = await _servico.Atualizar(id, dados);
+
+        if (resultado.Resultado == ResultadoAtualizacaoCandidatura.NaoEncontrada)
         {
             return NotFound("Candidatura não encontrada.");
         }
 
-        var empresaExiste = await EmpresaExiste(dados.EmpresaId);
-
-        if (!empresaExiste)
+        if (resultado.Resultado == ResultadoAtualizacaoCandidatura.EmpresaInexistente)
         {
             return BadRequest("Empresa não encontrada.");
         }
 
-        PreencherCandidatura(candidatura, dados);
-
-        await _contexto.SaveChangesAsync();
-        return Ok(candidatura);
+        return Ok(resultado.Candidatura);
 
     }
 
@@ -118,52 +75,13 @@ public class CandidaturasController : ControllerBase
 
     public async Task<IActionResult> Excluir(int id)
     {
-        var candidatura = await _contexto.Candidaturas.FindAsync(id);
-        if (candidatura == null)
+       var excluida = await _servico.Excluir(id);
+       if(!excluida)
         {
             return NotFound("Candidatura não encontrada.");
         }
 
-        _contexto.Candidaturas.Remove(candidatura);
-        await _contexto.SaveChangesAsync();
         return NoContent();
-    }
-
-    private IQueryable<CandidaturaRespostaDto> ProjetarCandidaturas(IQueryable<Candidatura> consulta)
-    {
-        return consulta.Select(c => new CandidaturaRespostaDto
-        {
-            Id = c.Id,
-            EmpresaId = c.EmpresaId,
-            NomeEmpresa = c.Empresa!.Nome,
-            Cargo = c.Cargo,
-            Modalidade = c.Modalidade,
-            Status = c.Status,
-            Remuneracao = c.Remuneracao,
-            DataCandidatura = c.DataCandidatura,
-            LinkVaga = c.LinkVaga,
-            Observacoes = c.Observacoes
-
-        });
-    }
-
-    private void PreencherCandidatura(Candidatura candidatura, CandidaturaBaseDto dados)
-    {
-        candidatura.EmpresaId = dados.EmpresaId;
-        candidatura.Cargo = dados.Cargo;
-        candidatura.Modalidade = dados.Modalidade;
-        candidatura.Status = dados.Status;
-        candidatura.Remuneracao = dados.Remuneracao;
-        candidatura.DataCandidatura = dados.DataCandidatura!.Value;
-        candidatura.LinkVaga = dados.LinkVaga;
-        candidatura.Observacoes = dados.Observacoes;
-    }
-
-    private async Task<bool> EmpresaExiste(int id)
-    {
-        var empresaExiste = await _contexto.Empresas
-        .AnyAsync(e => e.Id == id);
-        return empresaExiste;
     }
 
 }
