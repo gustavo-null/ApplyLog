@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 namespace ApplyLog.API.Controllers;
+
 using ApplyLog.API.Dados;
 using Microsoft.EntityFrameworkCore;
 using ApplyLog.API.DTOs;
@@ -7,7 +8,7 @@ using ApplyLog.API.Modelos;
 
 [ApiController]
 [Route("api/candidaturas")]
-public class CandidaturasController: ControllerBase
+public class CandidaturasController : ControllerBase
 {
     private readonly ApplyLogContexto _contexto;
 
@@ -17,8 +18,8 @@ public class CandidaturasController: ControllerBase
     }
 
     [HttpGet]
-    public async Task <IActionResult> Listar([FromQuery] string? status
-    , [FromQuery]string? modalidade
+    public async Task<IActionResult> Listar([FromQuery] string? status
+    , [FromQuery] string? modalidade
     , [FromQuery] string? cargo
     , [FromQuery] string? empresa)
 
@@ -37,7 +38,7 @@ public class CandidaturasController: ControllerBase
 
         if (!string.IsNullOrWhiteSpace(cargo))
         {
-           consulta = consulta.Where(c => c.Cargo.Contains(cargo));
+            consulta = consulta.Where(c => c.Cargo.Contains(cargo));
         }
 
         if (!string.IsNullOrWhiteSpace(empresa))
@@ -48,12 +49,12 @@ public class CandidaturasController: ControllerBase
         var candidaturas = await ProjetarCandidaturas(consulta)
         .OrderByDescending(c => c.DataCandidatura)
         .ToArrayAsync();
-        
+
         return Ok(candidaturas);
     }
 
     [HttpPost]
-    public async Task <IActionResult> Criar(CriarCandidaturaDto dados)
+    public async Task<IActionResult> Criar(CriarCandidaturaDto dados)
     {
         var empresaExiste = await EmpresaExiste(dados.EmpresaId);
 
@@ -61,7 +62,7 @@ public class CandidaturasController: ControllerBase
         {
             return BadRequest("A empresa informada não existe.");
         }
-            
+
         var candidatura = new Candidatura();
 
         PreencherCandidatura(candidatura, dados);
@@ -74,27 +75,27 @@ public class CandidaturasController: ControllerBase
 
     [HttpGet("{id:int}")]
 
-    public async Task <IActionResult> BuscarPorId(int id)
+    public async Task<IActionResult> BuscarPorId(int id)
     {
         var consulta = _contexto.Candidaturas.Where(c => c.Id == id);
 
         var candidatura = await ProjetarCandidaturas(consulta)
         .FirstOrDefaultAsync();
 
-        if(candidatura == null)
+        if (candidatura == null)
         {
             return NotFound("Candidatura não encontrada.");
         }
 
         return Ok(candidatura);
     }
-    
+
     [HttpPut("{id:int}")]
 
-    public async Task <IActionResult> Atualizar(int id, AtualizarCandidaturaDto dados)
+    public async Task<IActionResult> Atualizar(int id, AtualizarCandidaturaDto dados)
     {
         var candidatura = await _contexto.Candidaturas.FindAsync(id);
-        if(candidatura == null)
+        if (candidatura == null)
         {
             return NotFound("Candidatura não encontrada.");
         }
@@ -107,18 +108,18 @@ public class CandidaturasController: ControllerBase
         }
 
         PreencherCandidatura(candidatura, dados);
-        
+
         await _contexto.SaveChangesAsync();
         return Ok(candidatura);
-        
+
     }
 
     [HttpDelete("{id:int}")]
 
-    public async Task <IActionResult> Excluir(int id)
+    public async Task<IActionResult> Excluir(int id)
     {
         var candidatura = await _contexto.Candidaturas.FindAsync(id);
-        if(candidatura == null)
+        if (candidatura == null)
         {
             return NotFound("Candidatura não encontrada.");
         }
@@ -146,7 +147,7 @@ public class CandidaturasController: ControllerBase
         });
     }
 
-    private void PreencherCandidatura (Candidatura candidatura, CandidaturaBaseDto dados)
+    private void PreencherCandidatura(Candidatura candidatura, CandidaturaBaseDto dados)
     {
         candidatura.EmpresaId = dados.EmpresaId;
         candidatura.Cargo = dados.Cargo;
@@ -158,11 +159,11 @@ public class CandidaturasController: ControllerBase
         candidatura.Observacoes = dados.Observacoes;
     }
 
-    private async Task <bool> EmpresaExiste(int id)
+    private async Task<bool> EmpresaExiste(int id)
     {
         var empresaExiste = await _contexto.Empresas
         .AnyAsync(e => e.Id == id);
         return empresaExiste;
     }
-    
+
 }
