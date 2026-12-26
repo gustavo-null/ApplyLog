@@ -436,3 +436,71 @@ body {
 .link-vaga:hover {
     text-decoration: underline;
 }
+
+.detalhes-observacoes {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.detalhes-observacoes h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.conteudo-observacoes {
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 16px;
+    min-height: 100px;
+}
+
+.conteudo-observacoes p {
+    font-size: 14px;
+    color: var(--cor-texto-secundario);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.detalhes-acoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 24px;
+}
+
+.acoes-secundarias {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-secundario,
+.btn-excluir {
+    background-color: transparent;
+    border: 1px solid var(--cor-borda-container);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--cor-texto);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-secundario:hover {
+    border-color: var(--cor-destaque);
+    background-color: rgba(255, 160, 127, 0.08);
+}
+
+.btn-excluir {
+    color: #FF4569;
+    border-color: #DC143C;
+}
+
+.btn-excluir:hover {
+    background-color: rgba(220, 20, 60, 0.12);
+}
