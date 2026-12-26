@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --cor-fundo: #221733;
+    --cor-container: #1D1430;
+    --cor-destaque: #FFA07F;
+    --cor-borda: #5C526B;
+    --cor-borda-container: #81748F;
+    --cor-texto: #F5F2F7;
+    --cor-texto-secundario: #A9A0B5;
+    --cor-hover: #FFB499;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+.layout-sistema {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background-color: var(--cor-container);
+    border-right: 1px solid var(--cor-borda);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    margin-bottom: 32px;
+}
+
+.logo {
+    display: block;
+    color: var(--cor-destaque);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.sidebar-header p {
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    color: var(--cor-texto-secundario);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.ativo {
+    background-color: rgba(255, 160, 127, 0.12);
+    color: var(--cor-destaque);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.conteudo-principal {
+    padding: 32px;
+    min-width: 0;
+}
+
+.pagina-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.pagina-titulo h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.pagina-titulo p {
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+}
+
+.btn-primario {
+    background-color: var(--cor-destaque);
+    color: var(--cor-container);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primario:hover {
+    background-color: var(--cor-hover);
+}
+
+.layout-candidaturas {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.barra-pesquisa {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.input-pesquisa {
+    min-width: 0;
+    height: 44px;
+    background-color: var(--cor-container);
+    border: 1px solid var(--cor-borda-container);
+    border-radius: 8px;
+    padding: 0 14px 0 42px;
+    color: var(--cor-texto);
+    font-family: inherit;
+    font-size: 14px;
+    width: 100%;
+}
+
+.input-pesquisa::placeholder {
+    color: var(--cor-texto-secundario);
+}
+
+.input-pesquisa:focus {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+.btn-filtro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 16px;
+    background-color: var(--cor-container);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda-container);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-filtro:hover {
+    border-color: var(--cor-destaque);
+    color: var(--cor-destaque);
+}
+
+.campo-pesquisa {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.icone-pesquisa {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--cor-texto-secundario);
+    pointer-events: none;
+}
