@@ -1,10 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    --cor-fundo: #20172D;
-    --cor-container: #191324;
+    --cor-fundo: #221733;
+    --cor-container: #1D1430;
     --cor-destaque: #FFA07F;
     --cor-borda: #5C526B;
+    --cor-borda-container: #81748F;
     --cor-texto: #F5F2F7;
     --cor-texto-secundario: #A9A0B5;
     --cor-hover: #FFB499;
@@ -31,16 +32,16 @@ main {
     padding: 20px;
 }
 
-.login-container {
+.autenticacao-container {
     background-color: var(--cor-container);
     width: 100%;
     max-width: 460px;
     padding: 40px;
-    border: 1px solid var(--cor-borda);
+    border: 1.5px solid var(--cor-borda-container);
     border-radius: 16px;
 }
 
-.login-container header {
+.autenticacao-container header {
     text-align: center;
     margin-bottom: 32px;
 }
@@ -52,14 +53,14 @@ main {
     font-weight: 700;
 }
 
-.login-container h1 {
+.autenticacao-container h1 {
     font-size: 28px;
     font-weight: 600;
     margin-top: 24px;
     margin-bottom: 8px;
 }
 
-.login-container header p {
+.autenticacao-container header p {
     color: var(--cor-texto-secundario);
     font-size: 14px;
     line-height: 1.5;
@@ -110,7 +111,7 @@ main {
     margin-bottom: 24px;
 }
 
-.btn-entrar {
+.btn-autenticacao {
     width: 100%;
     height: 50px;
     background-color: var(--cor-destaque);
@@ -128,21 +129,21 @@ main {
     background-color: var(--cor-hover);
 }
 
-.login-container footer {
+.autenticacao-container footer {
     margin-top: 24px;
     text-align: center;
     font-size: 14px;
     color: var(--cor-texto-secundario);
 }
 
-.login-container footer a {
+.autenticacao-container footer a {
     color: var(--cor-destaque);
     text-decoration: none;
     font-weight: 600;
 }
 
 .esqueci-senha:hover,
-.login-container footer a:hover {
+.autenticacao-container footer a:hover {
     text-decoration: underline;
 }
 
