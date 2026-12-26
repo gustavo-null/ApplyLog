@@ -203,3 +203,236 @@ body {
     color: var(--cor-texto-secundario);
     pointer-events: none;
 }
+
+.grupo-status {
+    margin-bottom: 24px;
+}
+
+.grupo-status-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.grupo-status-header h2 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.indicador-status {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.indicador-status.enviado {
+    background-color: var(--cor-destaque);
+}
+
+.contador-status {
+    font-size: 13px;
+    color: var(--cor-texto-secundario);
+}
+
+.card-candidatura {
+    background-color: var(--cor-container);
+    border: 1.5px solid var(--cor-borda-container);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s ease;
+}
+
+.card-candidatura:hover {
+    border-color: var(--cor-destaque);
+}
+
+.nome-empresa {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.cargo-candidatura {
+    font-size: 14px;
+    color: var(--cor-texto);
+    margin-bottom: 14px;
+}
+
+.informacoes-card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--cor-texto-secundario);
+}
+
+.remuneracao-candidatura {
+    margin-left: auto;
+    color: var(--cor-destaque);
+    font-weight: 500;
+}
+
+.card-candidatura.selecionado {
+    border-color: var(--cor-destaque);
+    background-color: rgba(255, 160, 127, 0.04);
+}
+
+.indicador-status.andamento {
+    background-color: #E5C07B;
+}
+
+.indicador-status.teste-tecnico {
+    background-color: #A78BFA;
+}
+
+.indicador-status.rejeitado {
+    background-color: #DC143C;
+}
+
+.painel-detalhes {
+    background-color: var(--cor-container);
+    border: 1.5px solid var(--cor-borda-container);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.detalhes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.detalhes-titulo h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.detalhes-titulo p {
+    font-size: 14px;
+    color: var(--cor-texto-secundario);
+}
+
+.status-candidatura {
+    background-color: rgba(255, 160, 127, 0.12);
+    color: var(--cor-destaque);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.progresso-candidatura {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.progresso-candidatura h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.etapas-progresso {
+    display: flex;
+}
+
+.etapa-progresso {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.circulo-etapa {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--cor-borda-container);
+    border-radius: 50%;
+    background-color: var(--cor-container);
+}
+
+.nome-etapa {
+    font-size: 12px;
+    color: var(--cor-texto-secundario);
+    text-align: center;
+}
+
+.etapa-progresso.ativa .circulo-etapa {
+    background-color: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+}
+
+.etapa-progresso.ativa .nome-etapa {
+    color: var(--cor-destaque);
+}
+
+.etapas-progresso {
+    position: relative;
+}
+
+.etapas-progresso::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 2px;
+    background-color: var(--cor-borda);
+}
+
+.circulo-etapa {
+    position: relative;
+    z-index: 1;
+}
+
+.detalhes-informacoes {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.detalhes-informacoes h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.grid-informacoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.item-informacao {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rotulo-informacao {
+    font-size: 12px;
+    color: var(--cor-texto-secundario);
+}
+
+.valor-informacao {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.link-vaga {
+    color: var(--cor-destaque);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.link-vaga:hover {
+    text-decoration: underline;
+}

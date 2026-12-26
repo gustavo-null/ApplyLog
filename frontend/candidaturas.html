@@ -107,7 +107,6 @@
             <div class="layout-candidaturas">
                 <section class="lista-candidaturas">
                     <div class="barra-pesquisa">
-
                         <div class="campo-pesquisa">
                             <svg class="icone-pesquisa"
                                 xmlns="http://www.w3.org/2000/svg"
@@ -148,12 +147,142 @@
                             </svg>
                             Filtros
                         </button>
+                    </div>
 
+                    <div class="grupo-status">
+                        <header class="grupo-status-header">
+                            <span class="indicador-status enviado"></span>
+                            <h2>Enviadas</h2>
+                            <span class="contador-status">2</span>
+                        </header>
+
+                        <article class="card-candidatura selecionado">
+                            <h3 class="nome-empresa">Nexus Tecnologia</h3>
+                            <p class="cargo-candidatura">Estágio em Back-end</p>
+                            <div class="informacoes-card">
+                                <span class="modalidade-candidatura">Remoto</span>
+                                <span class="data-candidatura">25/12/2026</span>
+                                <span class="remuneracao-candidatura">R$ 1.500,00</span>
+                            </div>
+                        </article>
+
+                        <article class="card-candidatura">
+                            <h3 class="nome-empresa">Vertex Software</h3>
+                            <p class="cargo-candidatura">Estágio em Desenvolvimento .NET</p>
+                            <div class="informacoes-card">
+                                <span class="modalidade-candidatura">Remoto</span>
+                                <span class="data-candidatura">24/12/2026</span>
+                                <span class="remuneracao-candidatura">R$ 1.200,00</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="grupo-status">
+                        <header class="grupo-status-header">
+                            <span class="indicador-status andamento"></span>
+                            <h2>Em andamento</h2>
+                            <span class="contador-status">1</span>
+                        </header>
+
+                        <article class="card-candidatura">
+                            <h3 class="nome-empresa">Atlas Digital</h3>
+                            <p class="cargo-candidatura">Desenvolvedor .NET Júnior</p>
+                            <div class="informacoes-card">
+                                <span class="modalidade-candidatura">Remoto</span>
+                                <span class="data-candidatura">22/12/2026</span>
+                                <span class="remuneracao-candidatura">R$ 3.000,00</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="grupo-status">
+                        <header class="grupo-status-header">
+                            <span class="indicador-status teste-tecnico"></span>
+                            <h2>Teste técnico</h2>
+                            <span class="contador-status">1</span>
+                        </header>
+
+                        <article class="card-candidatura">
+                            <h3 class="nome-empresa">Orion Systems</h3>
+                            <p class="cargo-candidatura">Estágio em Engenharia de Software</p>
+                            <div class="informacoes-card">
+                                <span class="modalidade-candidatura">Remoto</span>
+                                <span class="data-candidatura">20/12/2026</span>
+                                <span class="remuneracao-candidatura">R$ 2.000,00</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="grupo-status">
+                        <header class="grupo-status-header">
+                            <span class="indicador-status rejeitado"></span>
+                            <h2>Rejeitadas</h2>
+                            <span class="contador-status">1</span>
+                        </header>
+
+                        <article class="card-candidatura">
+                            <h3 class="nome-empresa">NovaTech</h3>
+                            <p class="cargo-candidatura">Estágio em desenvolvimento web</p>
+                            <div class="informacoes-card">
+                                <span class="modalidade-candidatura">Remoto</span>
+                                <span class="data-candidatura">18/12/2026</span>
+                                <span class="remuneracao-candidatura">R$ 1.000,00</span>
+                            </div>
+                        </article>
                     </div>
                 </section>
 
                 <section class="painel-detalhes">
+                    <header class="detalhes-header">
+                        <div class="detalhes-titulo">
+                            <h2>Nexus Tecnologia</h2>
+                            <p>Estágio em Back-End</p>
+                        </div>
+                        <span class="status-candidatura">Enviada</span>
+                    </header>
+                    <div class="progresso-candidatura">
+                        <h3>Progresso da candidatura</h3>
+                        <div class="etapas-progresso">
+                            <div class="etapa-progresso ativa">
+                                <span class="circulo-etapa"></span>
+                                <span class="nome-etapa">Enviada</span>
+                            </div>
+                            <div class="etapa-progresso">
+                                <span class="circulo-etapa"></span>
+                                <span class="nome-etapa">Em andamento</span>
+                            </div>
+                            <div class="etapa-progresso">
+                                <span class="circulo-etapa"></span>
+                                <span class="nome-etapa">Teste Técnico</span>
+                            </div>
+                            <div class="etapa-progresso">
+                                <span class="circulo-etapa"></span>
+                                <span class="nome-etapa">Aprovada</span>
+                            </div>
+                        </div>
+                    </div>
 
+                    <div class="detalhes-informacoes">
+                        <h3>Informações da candidatura</h3>
+                        <div class="grid-informacoes">
+                            <div class="item-informacao">
+                                <span class="rotulo-informacao">Modalidade</span>
+                                <span class="valor-informacao">Remoto</span>
+                            </div>
+                            <div class="item-informacao">
+                                <span class="rotulo-informacao">Remuneração</span>
+                                <span class="valor-informacao">R$ 1.500,00</span>
+                            </div>
+                            <div class="item-informacao">
+                                <span class="rotulo-informacao">Data da candidatura</span>
+                                <span class="valor-informacao">25/12/2026</span>
+                            </div>
+                            <div class="item-informacao">
+                                <span class="rotulo-informacao">Link da vaga</span>
+                                <a class="link-vaga" href="#">Acessar vaga</a>
+                            </div>
+                        </div>
+                    </div>
                 </section>
             </div>
         </main>
