@@ -976,3 +976,239 @@ body {
         color: #FF4569;
     }
 }
+
+.pagina-conta {
+    min-height: 0;
+}
+
+.layout-conta {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 1000px;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 8px;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cor-borda-container) transparent;
+}
+
+.secao-conta {
+    background-color: var(--cor-container);
+    border: 1.5px solid var(--cor-borda-container);
+    border-radius: 12px;
+    padding: 24px;
+    flex-shrink: 0;
+}
+
+.secao-conta-header {
+    margin-bottom: 24px;
+}
+
+.secao-conta-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.secao-conta-header h2 svg {
+    color: var(--cor-destaque);
+    flex-shrink: 0;
+}
+
+.secao-conta-header p {
+    font-size: 13px;
+    color: var(--cor-texto-secundario);
+    line-height: 1.5;
+}
+
+.formulario-conta {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.grid-campos-conta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.campo-conta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.campo-conta label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.campo-conta input {
+    width: 100%;
+    height: 46px;
+    background-color: transparent;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 0 14px;
+    color: var(--cor-texto);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+}
+
+.campo-conta input::placeholder {
+    color: var(--cor-texto-secundario);
+}
+
+.campo-conta input:focus {
+    border-color: var(--cor-destaque);
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+.campo-senha-conta {
+    position: relative;
+}
+
+.campo-senha-conta input {
+    padding-right: 44px;
+}
+
+.icone-senha-conta {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    color: var(--cor-texto-secundario);
+    pointer-events: none;
+}
+
+.acoes-conta {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 4px;
+}
+
+.secao-perigo {
+    border-color: rgba(220, 20, 60, 0.65);
+}
+
+.secao-perigo .secao-conta-header {
+    margin-bottom: 20px;
+}
+
+.secao-perigo .secao-conta-header h2 {
+    color: #FF4569;
+}
+
+.secao-perigo .secao-conta-header h2 svg {
+    color: #FF4569;
+}
+
+.conteudo-perigo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.descricao-perigo {
+    flex: 1;
+    min-width: 0;
+}
+
+.descricao-perigo h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.descricao-perigo p {
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 550px;
+}
+
+.btn-excluir-conta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: transparent;
+    border: 1px solid #DC143C;
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: #FF4569;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+}
+
+.btn-excluir-conta:hover {
+    background-color: rgba(220, 20, 60, 0.12);
+}
+
+.btn-excluir-conta:focus-visible {
+    outline: 2px solid #FF4569;
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    .layout-conta {
+        max-width: 100%;
+        max-height: none;
+        overflow: visible;
+        padding-right: 0;
+        padding-bottom: 0;
+        gap: 16px;
+    }
+
+    .secao-conta {
+        padding: 20px 16px;
+    }
+
+    .secao-conta-header h2 {
+        font-size: 17px;
+    }
+
+    .grid-campos-conta {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .campo-conta input {
+        font-size: 16px;
+    }
+
+    .acoes-conta {
+        width: 100%;
+    }
+
+    .acoes-conta .btn-primario {
+        width: 100%;
+    }
+
+    .conteudo-perigo {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .btn-excluir-conta {
+        width: 100%;
+    }
+}
