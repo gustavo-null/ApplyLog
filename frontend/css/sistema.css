@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    --cor-fundo: #221733;
+    --cor-fundo: #302147;
     --cor-container: #1D1430;
     --cor-destaque: #FFA07F;
     --cor-borda: #5C526B;
@@ -701,5 +701,43 @@ body {
 }
 }
 
+@media (min-width: 1024px) {
+    .conteudo-principal:has(> .layout-candidaturas) {
+        --largura-lista: 40%;
+        padding-inline: 0;
+        background: linear-gradient(
+            to right,
+            var(--cor-container) var(--largura-lista),
+            var(--cor-fundo) var(--largura-lista)
+        );
+    }
 
+    .conteudo-principal:has(> .layout-candidaturas) .pagina-header {
+        padding-inline: 24px 32px;
+    }
+
+    .layout-candidaturas {
+        grid-template-columns: var(--largura-lista) minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .lista-candidaturas {
+        padding-inline: 24px;
+    }
+
+    .painel-detalhes {
+        background-color: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 12px 32px 24px;
+    }
+
+    .conteudo-observacoes {
+        background-color: var(--cor-container);
+    }
+
+    .etapa-progresso:not(.ativa) .circulo-etapa {
+        background-color: var(--cor-fundo);
+    }
+}
 
